@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUJ Xchange | Manipal University Jaipur Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style_cs.css" />
+  </head>
+   <nav class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="app.handleCategoryFilter('All')">
+                    <i class="ph-fill ph-graduation-cap text-orange-500 text-3xl mr-2"></i>
+                    <span class="font-bold text-xl tracking-tight text-blue-900">MUJ<span class="text-orange-500">Xchange</span></span>
+                </div>
+                
+                <div class="hidden md:flex flex-1 max-w-lg mx-8">
+                    <div class="relative w-full text-slate-400 focus-within:text-orange-500">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="ph ph-magnifying-glass text-lg"></i>
+                        </div>
+                        <input id="searchInput" type="text" class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-full leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-orange-500 focus:ring-1 focus:ring-orange-500 sm:text-sm transition-colors" placeholder="Search for drafters, coolers, cycles, books...">
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center text-slate-600 hover:text-orange-500 font-medium transition-colors">
+                        <i class="ph ph-user text-xl mr-1"></i> Sign In
+                    </button>
+                    <button id="openModalBtn" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full font-medium transition-colors shadow-sm flex items-center">
+                        <i class="ph ph-plus text-lg mr-1 md:hidden"></i>
+                        <span class="hidden md:inline">Post an Ad</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative w-full text-slate-400 focus-within:text-orange-500">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="ph ph-magnifying-glass text-lg"></i>
+                </div>
+                <input id="mobileSearchInput" type="text" class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-full leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-orange-500 sm:text-sm" placeholder="Search items...">
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-12 px-4 sm:px-6 lg:px-8 text-center border-b-4 border-orange-500">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">The Official Marketplace for MUJians.</h1>
+        <p class="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-8">Buy, sell, and trade safely within campus. Meet up at the Dome, Food Court, or Hostel Blocks. No shipping, pure convenience.</p>
+        
+        <div class="flex gap-4 overflow-x-auto no-scrollbar justify-start md:justify-center pb-4 max-w-4xl mx-auto" id="categoryButtons">
+            <button data-category="All" class="category-btn active px-5 py-2 rounded-full bg-white text-blue-900 font-semibold whitespace-nowrap hover:bg-slate-100 transition-colors shadow-sm">All Items</button>
+            <button data-category="B.Tech Books" class="category-btn px-5 py-2 rounded-full bg-blue-800/50 text-white font-medium whitespace-nowrap hover:bg-blue-700 transition-colors border border-blue-400/30">B.Tech Books</button>
+            <button data-category="Hostel Essentials" class="category-btn px-5 py-2 rounded-full bg-blue-800/50 text-white font-medium whitespace-nowrap hover:bg-blue-700 transition-colors border border-blue-400/30">Hostel Essentials</button>
+            <button data-category="Electronics" class="category-btn px-5 py-2 rounded-full bg-blue-800/50 text-white font-medium whitespace-nowrap hover:bg-blue-700 transition-colors border border-blue-400/30">Electronics</button>
+            <button data-category="Cycles" class="category-btn px-5 py-2 rounded-full bg-blue-800/50 text-white font-medium whitespace-nowrap hover:bg-blue-700 transition-colors border border-blue-400/30">Cycles</button>
+        </div>
+    </div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div class="flex justify-between items-end mb-6">
+            <h2 id="sectionTitle" class="text-2xl font-bold text-slate-800">Fresh Listings</h2>
+            <span id="resultCount" class="text-sm text-slate-500 font-medium"></span>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        </div>
+        
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center">
+            <i class="ph ph-magnifying-glass text-6xl text-slate-300 mb-4"></i>
+            <h3 class="text-xl font-medium text-slate-700 mb-2">No items found</h3>
+            <p class="text-slate-500 max-w-md">We couldn't find any items matching your search. Try adjusting your filters or search terms.</p>
+            <button id="clearFiltersBtn" class="mt-6 text-orange-500 font-medium hover:underline">Clear all filters</button>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <i class="ph-fill ph-graduation-cap text-slate-400 text-2xl mr-2"></i>
+                <span class="font-bold text-lg text-slate-700">MUJXchange</span>
+            </div>
+            <p class="text-slate-500 text-sm">© 2026 MUJXchange. Built for MUJians, by MUJians.</p>
+            <div class="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" class="text-slate-400 hover:text-orange-500 transition-colors"><i class="ph-fill ph-instagram-logo text-2xl"></i></a>
+                <a href="#" class="text-slate-400 hover:text-orange-500 transition-colors"><i class="ph-fill ph-twitter-logo text-2xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="postAdModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" aria-hidden="true" id="modalBackdrop"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg w-full">
+                    
+                    <div class="bg-white px-4 py-4 sm:px-6 border-b border-slate-100 flex justify-between items-center">
+                        <h3 class="text-lg font-semibold leading-6 text-slate-900" id="modal-title">Post a New Ad</h3>
+                        <button id="closeModalIcon" class="text-slate-400 hover:text-slate-600 transition-colors">
+                            <i class="ph ph-x text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="postAdForm" class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="itemTitle" class="block text-sm font-medium text-slate-700">Item Title</label>
+                                <input type="text" id="itemTitle" required class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 sm:text-sm" placeholder="e.g., ED Drafter, Milton Cooler 15L...">
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="flex-1">
+                                    <label for="itemPrice" class="block text-sm font-medium text-slate-700">Price (₹)</label>
+                                    <div class="relative mt-1 rounded-md shadow-sm">
+                                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                            <span class="text-slate-500 sm:text-sm">₹</span>
+                                        </div>
+                                        <input type="number" id="itemPrice" required min="0" step="1" class="block w-full rounded-md border border-slate-300 pl-7 pr-3 py-2 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 sm:text-sm" placeholder="0">
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <label for="itemCategory" class="block text-sm font-medium text-slate-700">Category</label>
+                                    <select id="itemCategory" class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 sm:text-sm bg-white">
+                                        <option value="B.Tech Books">B.Tech Books</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Hostel Essentials">Hostel Essentials</option>
+                                        <option value="Cycles">Cycles</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="itemImage" class="block text-sm font-medium text-slate-700">Image URL (Optional)</label>
+                                <input type="url" id="itemImage" class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 sm:text-sm" placeholder="https://example.com/image.jpg">
+                            </div>
+
+                            <div>
+                                <label for="itemCondition" class="block text-sm font-medium text-slate-700">Condition</label>
+                                <select id="itemCondition" class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 sm:text-sm bg-white">
+                                    <option value="Brand New">Brand New</option>
+                                    <option value="Like New">Like New</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Fair">Fair</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 sm:flex sm:flex-row-reverse">
+                            <button type="submit" class="inline-flex w-full justify-center rounded-md bg-orange-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-600 sm:ml-3 sm:w-auto">Post Item</button>
+                            <button type="button" id="cancelModalBtn" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 sm:mt-0 sm:w-auto">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Item posted successfully!</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
